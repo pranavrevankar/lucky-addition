@@ -1,0 +1,65 @@
+/* design tokens */
+:root {
+  --c-orange: #ff6f00;
+  --c-blue: #1565c0;
+  --c-blue-deep: #0d47a1;
+  --c-red: #ef5350;
+  --c-red-deep: #7f1d1d;
+  --c-yellow: #ffca28;
+  --c-yellow-deep: #b26a00;
+  --c-green: #66bb6a;
+  --c-green-deep: #2e7d32;
+  --c-cyan: #42a5f5;
+  --c-purple: #ab47bc;
+  --c-brown: #5d4037;
+  --c-cream: #fff8e1;
+  --c-white: #ffffff;
+  --sky: linear-gradient(180deg, #7ec8e3 0%, #cce8ff 70%);
+  --ground: linear-gradient(180deg, #c89968, #8d6748);
+
+  --font-sans: -apple-system, "SF Pro Rounded", system-ui, sans-serif;
+  --tap-target: 80px;
+  --radius-card: 28px;
+  --radius-button: 28px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font-sans);
+  touch-action: manipulation;
+  background: var(--sky);
+  color: var(--c-blue-deep);
+}
+
+/* numeral display style — used everywhere a digit appears huge */
+.numeral {
+  font-weight: 900;
+  color: var(--c-orange);
+  -webkit-text-stroke: 6px var(--c-white);
+  text-shadow: 8px 8px 0 rgba(0,0,0,0.15);
+  line-height: 1;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* shared bumped-button look (yellow primary) */
+.btn-primary {
+  background: linear-gradient(180deg, var(--c-yellow) 0%, #ffb300 100%);
+  color: #4a2c00;
+  border: 5px solid var(--c-yellow-deep);
+  border-radius: var(--radius-button);
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 900;
+  padding: 22px 56px;
+  box-shadow: 0 8px 0 #8a4f00;
+  transition: transform 0.08s, box-shadow 0.08s;
+  letter-spacing: 0.5px;
+}
+.btn-primary:active { transform: translateY(6px); box-shadow: 0 2px 0 #8a4f00; }
+.btn-primary:disabled { opacity: 0.5; pointer-events: none; }
