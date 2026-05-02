@@ -1,4 +1,4 @@
-import { loadProgress, setLevel, setMuted } from './progress.js';
+import { loadProgress, setLevel, setMuted, setName, resetProgress } from './progress.js';
 import { createAudio } from './audio.js';
 import { buildGame } from './games/build.js';
 import { liftGame } from './games/lift.js';
@@ -46,7 +46,7 @@ function renderHome() {
     <section class="home" data-scene="home">
       <button class="gear" aria-label="Parent menu" data-action="gear">⚙️</button>
       <div class="header">
-        <h1 class="title">${escape(progress.name)}'S BUILDING SITE</h1>
+        <h1 class="title">${escape(progress.name.toUpperCase())}'S BUILDING SITE</h1>
         <div class="subtitle">tap a game</div>
       </div>
       <div class="grid">
@@ -75,6 +75,82 @@ function renderHome() {
       navigate(el.dataset.tile);
     });
   });
+  bindGear();
+}
+
+function bindGear() {
+  const gear = root.querySelector('[data-action="gear"]');
+  if (!gear) return;
+  let pressTimer = null;
+  let longFired = false;
+
+  gear.addEventListener('pointerdown', () => {
+    longFired = false;
+    pressTimer = setTimeout(() => { longFired = true; openFullMenu(); }, 1500);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) =>
+    gear.addEventListener(ev, () => {
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+    })
+  );
+  gear.addEventListener('click', () => {
+    if (!longFired) openQuickMenu();
+  });
+}
+
+function closeMenus() {
+  root.querySelectorAll('.parent-menu').forEach((m) => m.remove());
+}
+
+function muteLabel() { return loadProgress().muted ? '🔇 Unmute' : '🔊 Mute'; }
+
+function openQuickMenu() {
+  closeMenus();
+  const home = root.querySelector('.home');
+  if (!home) return;
+  const menu = document.createElement('div');
+  menu.className = 'parent-menu';
+  menu.dataset.menu = 'quick';
+  menu.innerHTML = `<button data-action="mute-toggle">${muteLabel()}</button>`;
+  home.appendChild(menu);
+  menu.querySelector('[data-action="mute-toggle"]').addEventListener('click', toggleMute);
+}
+
+function openFullMenu() {
+  closeMenus();
+  const home = root.querySelector('.home');
+  if (!home) return;
+  const menu = document.createElement('div');
+  menu.className = 'parent-menu';
+  menu.dataset.menu = 'full';
+  menu.innerHTML = `
+    <button data-action="change-name">✏️ Change name</button>
+    <button data-action="mute-toggle">${muteLabel()}</button>
+    <button data-action="reset-confirm" class="danger">🗑 Reset progress</button>
+  `;
+  home.appendChild(menu);
+  menu.querySelector('[data-action="mute-toggle"]').addEventListener('click', toggleMute);
+  menu.querySelector('[data-action="change-name"]').addEventListener('click', () => {
+    const newName = prompt('New name?', loadProgress().name);
+    if (newName && newName.trim()) {
+      setName(newName.trim());
+      render('home');
+    }
+  });
+  menu.querySelector('[data-action="reset-confirm"]').addEventListener('click', () => {
+    if (confirm('Reset all progress?')) {
+      resetProgress();
+      audio.setMuted(false);
+      render('home');
+    }
+  });
+}
+
+function toggleMute() {
+  const newMuted = !loadProgress().muted;
+  setMuted(newMuted);
+  audio.setMuted(newMuted);
+  closeMenus();
 }
 
 function tileArt(kind) {
