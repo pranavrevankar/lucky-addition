@@ -1,4 +1,5 @@
 import { pickDistractors, randomTarget } from '../lib/helpers.js';
+import { burstConfetti } from '../lib/confetti.js';
 
 const OBJECTS = [
   { word: 'apple',  plural: 'apples',  emoji: '🍎' },
@@ -105,6 +106,7 @@ export const countGame = {
         const cele = root.querySelector('.celebrate');
         cele.classList.remove('show'); void cele.offsetWidth; cele.classList.add('show');
         ctx.audio.correct();
+        burstConfetti();
 
         if (correctCount >= ADVANCE_THRESHOLD) {
           correctCount = 0;

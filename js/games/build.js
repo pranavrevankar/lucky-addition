@@ -1,3 +1,5 @@
+import { burstConfetti } from '../lib/confetti.js';
+
 const LEVELS = [
   [2, 5, 3, 7, 10],
   [4, 6, 8, 9, 10],
@@ -80,6 +82,7 @@ export const buildGame = {
       void el.offsetWidth;
       el.classList.add('show');
       ctx.audio.correct();
+      burstConfetti();
       timer = setTimeout(nextRound, 1700);
     }
 

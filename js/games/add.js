@@ -1,4 +1,5 @@
 import { sumPair } from '../lib/helpers.js';
+import { burstConfetti } from '../lib/confetti.js';
 
 const LEVELS = [
   { aPool: [1, 2, 3, 4],       bPool: [1],       mode: 'tap',    sumCap: 10 },
@@ -128,6 +129,7 @@ export const addGame = {
       const el = root.querySelector('.celebrate');
       el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
       ctx.audio.correct();
+      burstConfetti();
     }
 
     function registerSuccess() {

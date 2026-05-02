@@ -1,4 +1,5 @@
 import { pickDistractors, randomTarget } from '../lib/helpers.js';
+import { burstConfetti } from '../lib/confetti.js';
 
 const LEVELS = [
   { pool: [1, 2, 3], options: 3 },
@@ -75,6 +76,7 @@ export const liftGame = {
         const cele = root.querySelector('.celebrate');
         cele.classList.remove('show'); void cele.offsetWidth; cele.classList.add('show');
         ctx.audio.correct();
+        burstConfetti();
 
         if (correct >= ADVANCE_THRESHOLD) {
           correct = 0;
