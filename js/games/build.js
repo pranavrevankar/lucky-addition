@@ -6,6 +6,7 @@ const LEVELS = [
   [6, 9, 7, 10, 8],
 ];
 const COLORS = ['#ef5350', '#ffca28', '#66bb6a', '#42a5f5', '#ab47bc', '#ff7043', '#26a69a', '#8d6e63', '#ec407a'];
+const WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
 export const buildGame = {
   id: 'build',
@@ -57,7 +58,7 @@ export const buildGame = {
       block.style.background = COLORS[(count - 1) % COLORS.length];
       tower.appendChild(block);
       bumpCounter(count);
-      ctx.audio.chime(count - 1);
+      ctx.audio.speak(WORDS[count] || String(count));
 
       if (count >= target) {
         root.querySelector('[data-action="add-block"]').disabled = true;
