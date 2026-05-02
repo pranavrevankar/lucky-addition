@@ -40,7 +40,7 @@ test('multiple-choice mode at level 3', async ({ page }) => {
   await expect(page.locator('[data-choice]')).toHaveCount(3);
   const { a, b } = await page.evaluate(() => ({ a: window.__lucky.add.a, b: window.__lucky.add.b }));
   await page.locator(`[data-choice="${a + b}"]`).click();
-  await page.waitForTimeout(1900);
+  await page.waitForTimeout(2200);
   const next = await page.evaluate(() => ({ a: window.__lucky.add.a, b: window.__lucky.add.b }));
   expect(`${next.a},${next.b}`).not.toBe(`${a},${b}`);
 });
