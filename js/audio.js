@@ -35,10 +35,16 @@ export function createAudio({ muted = false } = {}) {
       if (!globalThis.speechSynthesis) return;
       const u = new SpeechSynthesisUtterance(text);
       u.rate = 0.9;
-      u.pitch = 1.1;
+      u.pitch = 1.15;
       u.lang = 'en-US';
       const voices = speechSynthesis.getVoices();
-      const preferred = voices.find((v) => /en-(US|GB|AU)/i.test(v.lang));
+      const en = voices.filter((v) => /^en[-_]/i.test(v.lang));
+      // known female voice names across iOS / macOS / Windows / Chrome
+      const femaleNames = /samantha|karen|moira|tessa|susan|allison|ava|catherine|veena|victoria|fiona|zira|hazel|female|woman|google us english/i;
+      const preferred =
+        en.find((v) => femaleNames.test(v.name)) ||
+        en.find((v) => /en-(US|GB|AU)/i.test(v.lang)) ||
+        en[0];
       if (preferred) u.voice = preferred;
       speechSynthesis.cancel();
       speechSynthesis.speak(u);
