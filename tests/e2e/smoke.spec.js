@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('page loads and boots', async ({ page }) => {
+test('page loads and boots into the home scene', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#app')).toHaveText('boot ok');
+  await expect(page.locator('[data-scene="home"]')).toBeVisible();
 });

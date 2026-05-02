@@ -1,0 +1,68 @@
+.scene[data-scene="count"] {
+  background: linear-gradient(180deg, #fff3e0 0%, #ffe0b2 60%, #d7ccc8 100%);
+}
+
+.scene[data-scene="count"] .play-area {
+  flex-direction: column;
+  gap: 24px;
+  justify-content: space-around;
+  padding: 16px 24px 24px;
+}
+
+.scene[data-scene="count"] .cnt-objects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  max-width: 90%;
+}
+
+.scene[data-scene="count"] .cnt-obj {
+  font-size: clamp(50px, 10vw, 90px);
+  line-height: 1;
+  animation: cnt-pop-in 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes cnt-pop-in {
+  0% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.scene[data-scene="count"] .cnt-options {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.scene[data-scene="count"] .cnt-option {
+  width: 110px; height: 110px;
+  border-radius: 24px;
+  background: var(--c-white);
+  border: 6px solid var(--c-orange);
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--c-orange);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #c46a00;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.2s, color 0.2s;
+}
+
+.scene[data-scene="count"] .cnt-option:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #c46a00;
+}
+
+.scene[data-scene="count"] .cnt-option.shake { animation: cnt-shake 0.4s; }
+@keyframes cnt-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.scene[data-scene="count"] .cnt-option.chosen {
+  background: var(--c-green);
+  border-color: var(--c-green-deep);
+  color: var(--c-white);
+}

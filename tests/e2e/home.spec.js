@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-test('home screen shows three game tiles', async ({ page }) => {
+test('home screen shows four game tiles', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-tile]')).toHaveCount(3);
+  await expect(page.locator('[data-tile]')).toHaveCount(4);
   await expect(page.locator('[data-tile="build"]')).toBeVisible();
   await expect(page.locator('[data-tile="lift"]')).toBeVisible();
   await expect(page.locator('[data-tile="add"]')).toBeVisible();
+  await expect(page.locator('[data-tile="count"]')).toBeVisible();
 });
 
 test('tapping a tile routes to that game', async ({ page }) => {

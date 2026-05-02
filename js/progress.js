@@ -5,6 +5,7 @@ export const DEFAULT_PROGRESS = Object.freeze({
   build: { level: 0 },
   lift:  { level: 0 },
   add:   { level: 0 },
+  count: { level: 0 },
   muted: false,
 });
 
