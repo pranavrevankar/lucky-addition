@@ -1,9 +1,9 @@
 const LEVELS = [
-  [2, 3, 2, 3, 4],
-  [3, 4, 3, 5, 4],
-  [4, 5, 6, 5, 4],
-  [5, 6, 7, 6, 8],
-  [6, 7, 8, 9, 10],
+  [2, 5, 3, 7, 10],
+  [4, 6, 8, 9, 10],
+  [3, 5, 8, 6, 10],
+  [7, 9, 4, 8, 10],
+  [6, 9, 7, 10, 8],
 ];
 const COLORS = ['#ef5350', '#ffca28', '#66bb6a', '#42a5f5', '#ab47bc', '#ff7043', '#26a69a', '#8d6e63', '#ec407a'];
 
@@ -26,10 +26,11 @@ export const buildGame = {
           <button class="home-btn" data-action="home" aria-label="Home">🏠</button>
           <div class="prompt-bar" data-action="replay" aria-live="polite">Build a tower of ${target}!</div>
           <div class="play-area">
-            <div class="counter numeral">0</div>
+            <div class="target numeral" data-role="target">${target}</div>
             <div class="tower" data-role="tower">
               <div class="ground"></div>
             </div>
+            <div class="counter numeral">0</div>
           </div>
           <div class="tap-button-wrap">
             <button class="btn-primary" data-action="add-block">TAP TO ADD A BLOCK</button>
@@ -93,6 +94,7 @@ export const buildGame = {
       const tower = root.querySelector('[data-role="tower"]');
       tower.querySelectorAll('.block').forEach((b) => b.remove());
       bumpCounter(0);
+      root.querySelector('[data-role="target"]').textContent = String(target);
       root.querySelector('.prompt-bar').textContent = `Build a tower of ${target}!`;
       root.querySelector('[data-action="add-block"]').disabled = false;
       speakPrompt();

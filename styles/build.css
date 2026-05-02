@@ -7,13 +7,16 @@
   padding: 24px 24px 0;
 }
 
+.scene[data-scene="build"] .target,
 .scene[data-scene="build"] .counter {
   position: absolute;
   top: 50%;
-  right: 12%;
   transform: translateY(-50%);
   font-size: clamp(120px, 22vw, 220px);
+  line-height: 1;
 }
+.scene[data-scene="build"] .target  { left: 8%; }
+.scene[data-scene="build"] .counter { right: 8%; }
 .scene[data-scene="build"] .counter.bump { transform: translateY(-50%) scale(1.2); }
 
 .scene[data-scene="build"] .tower {
