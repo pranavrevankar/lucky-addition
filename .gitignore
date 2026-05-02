@@ -1,0 +1,5 @@
+node_modules/
+.superpowers/
+playwright-report/
+test-results/
+.DS_Store
