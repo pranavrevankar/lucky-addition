@@ -40,9 +40,8 @@ test('multiple-choice mode at level 3', async ({ page }) => {
   await expect(page.locator('[data-choice]')).toHaveCount(3);
   const { a, b } = await page.evaluate(() => ({ a: window.__lucky.add.a, b: window.__lucky.add.b }));
   await page.locator(`[data-choice="${a + b}"]`).click();
-  await page.waitForTimeout(2200);
-  const next = await page.evaluate(() => ({ a: window.__lucky.add.a, b: window.__lucky.add.b }));
-  expect(`${next.a},${next.b}`).not.toBe(`${a},${b}`);
+  // After a correct answer the round should advance — the new round resets the equation answer to '?'
+  await expect(page.locator('.eq-answer')).toHaveText('?', { timeout: 4000 });
 });
 
 test('ADD never produces sums above 10', async ({ page }) => {
