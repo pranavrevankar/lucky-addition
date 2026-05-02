@@ -16,10 +16,10 @@ const OBJECTS = [
 ];
 
 const LEVELS = [
-  { pool: [1, 2, 3], options: 3 },
-  { pool: [1, 2, 3, 4, 5], options: 3 },
-  { pool: [1, 2, 3, 4, 5, 6, 7], options: 3 },
+  { pool: [1, 2, 3, 5, 7, 10], options: 3 },
   { pool: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], options: 3 },
+  { pool: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], options: 4 },
+  { pool: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], options: 4 },
   { pool: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], options: 4 },
 ];
 const ADVANCE_THRESHOLD = 6;

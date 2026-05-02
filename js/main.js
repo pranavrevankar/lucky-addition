@@ -50,6 +50,10 @@ function renderHome() {
         <div class="subtitle">tap a game</div>
       </div>
       <div class="grid">
+        <button class="tile" data-tile="count" aria-label="Count things">
+          <div class="tile-art">${tileArt('count')}</div>
+          <div class="tile-label">COUNT</div>
+        </button>
         <button class="tile" data-tile="build" aria-label="Build a tower">
           <div class="tile-art">${tileArt('build')}</div>
           <div class="tile-label">BUILD</div>
@@ -61,10 +65,6 @@ function renderHome() {
         <button class="tile" data-tile="add" aria-label="Add bricks">
           <div class="tile-art">${tileArt('add')}</div>
           <div class="tile-label">ADD</div>
-        </button>
-        <button class="tile" data-tile="count" aria-label="Count things">
-          <div class="tile-art">${tileArt('count')}</div>
-          <div class="tile-label">COUNT</div>
         </button>
       </div>
     </section>
